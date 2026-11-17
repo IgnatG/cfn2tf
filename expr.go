@@ -1,5 +1,5 @@
 // Copyright 2026 Gabriel Ignat
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MPL-2.0
 
 package cfn
 
@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/IgnatG/infraharvest/pkg/cfn/hclname"
+	"github.com/IgnatG/cfn2tf/hclname"
 )
 
 // scope says how to convert the keys of a mapping in a value: as properties

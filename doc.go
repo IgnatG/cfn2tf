@@ -1,5 +1,5 @@
 // Copyright 2026 Gabriel Ignat
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MPL-2.0
 
 // Package cfn translates AWS CloudFormation templates into Terraform
 // configuration for the AWS provider.
@@ -53,8 +53,7 @@
 // Terraform for a person to review: it can still name any resource or
 // value the template does.
 //
-// The package depends on nothing else of infraharvest's but its subpackage
-// hclname, the names and numbers it shares with the rest, which depends on
-// nothing, so that it can be used, and later published, on its own. See
-// the README for what is and isn't converted.
+// The package depends only on its subpackage hclname, the names and numbers
+// it shares with programs that build on its output. See the README for what
+// is and isn't converted.
 package cfn

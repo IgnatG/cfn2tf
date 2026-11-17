@@ -1,6 +1,16 @@
-# cfn: CloudFormation to Terraform
+# cfn2tf: CloudFormation to Terraform
 
-Package `cfn` translates AWS CloudFormation templates into Terraform configuration for the AWS provider. infraharvest uses it to carry a stack's template intent (its parameters, outputs, conditions and references) into the configuration it writes for the stack's live resources; it depends on nothing else of infraharvest's but its subpackage `hclname`, the names and numbers it shares with the rest, which depends on nothing, so it can be used on its own.
+cfn2tf is a Go library that translates AWS CloudFormation templates into Terraform configuration for the AWS provider. It carries a template's intent (its parameters, outputs, conditions and references) into formatted `.tf` files, and reports what it couldn't carry over, so nothing is dropped silently. It is written clean-room, from the CloudFormation and Terraform documentation alone, and imports nothing but the HCL and YAML libraries.
+
+```sh
+go get github.com/IgnatG/cfn2tf
+```
+
+The package is named `cfn`:
+
+```go
+import cfn "github.com/IgnatG/cfn2tf"
+```
 
 ```go
 t, err := cfn.Parse(file) // JSON or YAML, short-form tags included
@@ -75,3 +85,7 @@ Nothing is dropped silently: each of these is a `Diagnostic` (severity, path in 
 - `Convert` and `ConvertValue` fail once the expressions they write pass 64 MiB, so a template built to expand (nested `Fn::Sub` variables that repeat one another, say) can't exhaust memory.
 - They check a `Template` built by hand, rather than by `Parse`, against limits of their own before they convert it: a nil entry in a section, or a value that contains itself (a `List` can), nests more than 1026 deep or holds more than 16M values counting each repeat, is an error rather than a stack overflow or an endless loop. `MarshalJSON` of a `Map` or `Func` fails the same way.
 - The output is Terraform for a person to review before it is applied: it can still name any resource or value the template does. A `NoEcho` parameter's default is never written.
+
+## Licence
+
+[MPL-2.0](LICENSE). Each source file carries an `SPDX-License-Identifier: MPL-2.0` header.

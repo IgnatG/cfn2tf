@@ -1,5 +1,5 @@
 // Copyright 2026 Gabriel Ignat
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MPL-2.0
 
 package cfn
 
@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/IgnatG/infraharvest/pkg/cfn/hclname"
+	"github.com/IgnatG/cfn2tf/hclname"
 )
 
 // Node is a value in a template: one of Null, Bool, Number, String, List,

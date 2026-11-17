@@ -1,12 +1,12 @@
 // Copyright 2026 Gabriel Ignat
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MPL-2.0
 
 // Package hclname holds what the CloudFormation converter (package cfn)
 // writes that a program building on its output must write alike: the
 // Terraform names of CloudFormation names, numbers as HCL literals, and
-// the variables and data sources of SSM parameter types. infraharvest's
-// stack intent uses it to name what it carries into a root the way cfn
-// does. Like cfn, it imports nothing else of infraharvest's.
+// the variables and data sources of SSM parameter types. A program that
+// carries a stack's intent into a configuration of its own can use it to
+// name things the way cfn does.
 package hclname
 
 import (

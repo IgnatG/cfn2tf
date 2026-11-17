@@ -1,5 +1,5 @@
 // Copyright 2026 Gabriel Ignat
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MPL-2.0
 
 package cfn_test
 
@@ -8,7 +8,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/IgnatG/infraharvest/pkg/cfn"
+	"github.com/IgnatG/cfn2tf"
 )
 
 func Example() {

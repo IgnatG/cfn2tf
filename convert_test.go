@@ -1,5 +1,5 @@
 // Copyright 2026 Gabriel Ignat
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: MPL-2.0
 
 package cfn
 
@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 	"testing"
 
@@ -479,15 +478,9 @@ func TestGolden(t *testing.T) {
 	}
 }
 
-// The package imports nothing else of infraharvest's but its subpackage
-// hclname, which imports nothing of infraharvest's itself, so that the two
-// can move to a module of their own.
+// The module imports nothing of infraharvest.
 func TestNoInternalImports(t *testing.T) {
-	const shared = "github.com/IgnatG/infraharvest/pkg/cfn/hclname"
-	for dir, allowed := range map[string][]string{
-		".":       {"github.com/IgnatG/infraharvest/pkg/cfn", shared},
-		"hclname": {shared},
-	} {
+	for _, dir := range []string{".", "hclname"} {
 		files, err := filepath.Glob(filepath.Join(dir, "*.go"))
 		if err != nil {
 			t.Fatal(err)
@@ -503,7 +496,7 @@ func TestNoInternalImports(t *testing.T) {
 			}
 			for _, imp := range f.Imports {
 				path := strings.Trim(imp.Path.Value, `"`)
-				if strings.HasPrefix(path, "github.com/IgnatG/infraharvest") && !slices.Contains(allowed, path) {
+				if strings.HasPrefix(path, "github.com/IgnatG/infraharvest") {
 					t.Errorf("%s imports %s", file, path)
 				}
 			}

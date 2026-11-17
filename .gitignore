@@ -1,0 +1,9 @@
+# Go
+*.test
+*.out
+coverage.*
+
+# Editors and the OS
+.idea/
+.vscode/
+.DS_Store
